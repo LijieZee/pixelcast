@@ -18,6 +18,10 @@
 </p>
 
 <p align="center">
+  <b>English</b> · <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
   <a href="https://lijiezee.github.io/pixelcast/"><b>Open the gallery</b></a> ·
   <a href="#install">Install</a> ·
   <a href="#the-cast">The cast</a> ·

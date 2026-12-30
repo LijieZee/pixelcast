@@ -1,0 +1,22 @@
+name: New character
+description: Propose a character for the cast
+labels: ["character", "proposal"]
+body:
+  - type: input
+    id: name
+    attributes: { label: Name and species, placeholder: "Bramble, a hedgehog postman" }
+    validations: { required: true }
+  - type: dropdown
+    id: size
+    attributes: { label: Size, options: ["Small (fox, cat)", "Medium (human)", "Large (orc, golem)", "Blob", "Boss"] }
+    validations: { required: true }
+  - type: textarea
+    id: look
+    attributes: { label: Look, description: "Colours, clothes, weapon or tool, anything that makes them recognisable." }
+    validations: { required: true }
+  - type: textarea
+    id: reference
+    attributes: { label: Reference image, description: "Drag an image or paste a link. Your own drawing is great." }
+  - type: checkboxes
+    id: draw
+    attributes: { label: Drawing it, options: [{ label: "I'd like to draw this character myself in a pull request" }] }

@@ -1,0 +1,9 @@
+# pixelcast
+
+> Pixel-art effects with a whole cast of characters. One HTML tag in the browser, a sprite sheet for any engine. MIT.
+
+- Install: <script type="module" src="https://cdn.jsdelivr.net/npm/pixelcast"></script> then <pixel-cast piece="melee/flying-kick" cast="frog-knight"></pixel-cast>
+- npm: npm i pixelcast · import { play } from 'pixelcast' · play('#el', 'magic/frost-nova', { cast: 'witch', palette: 'dusk' })
+- Sprite sheets: import { toSpriteSheet } from 'pixelcast/export'
+- Gallery (one page per piece): https://lijiezee.github.io/pixelcast/
+- Agent guide: https://github.com/LijieZee/pixelcast/blob/main/AGENTS.md

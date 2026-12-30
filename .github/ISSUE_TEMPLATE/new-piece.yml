@@ -1,0 +1,19 @@
+name: New piece
+description: Propose an effect or action for the gallery
+labels: ["piece", "proposal"]
+body:
+  - type: input
+    id: name
+    attributes: { label: Name, placeholder: "Ground pound" }
+    validations: { required: true }
+  - type: dropdown
+    id: category
+    attributes: { label: Category, options: [Movement, Melee, Ranged, Magic, Reactions, Emotes, Daily life, Bosses, Fire & smoke, Explosions, Water & ice, Electric, Nature & weather, Light & aura, UI & rewards, Transitions, Particles & dust] }
+    validations: { required: true }
+  - type: textarea
+    id: story
+    attributes: { label: What happens, description: "Beat by beat: anticipation, the action, the impact, the recovery." }
+    validations: { required: true }
+  - type: textarea
+    id: reference
+    attributes: { label: Reference, description: "A game, a GIF or a video timestamp that shows the feel you want." }

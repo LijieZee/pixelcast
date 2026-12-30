@@ -1,0 +1,12 @@
+changelog:
+  categories:
+    - title: New pieces
+      labels: [piece]
+    - title: New characters
+      labels: [character]
+    - title: Improvements
+      labels: [enhancement]
+    - title: Fixes
+      labels: [bug]
+    - title: Other changes
+      labels: ["*"]

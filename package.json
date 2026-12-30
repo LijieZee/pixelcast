@@ -1,0 +1,61 @@
+{
+  "name": "pixelcast",
+  "version": "0.1.0",
+  "description": "Pixel-art effects with a whole cast of characters. One HTML tag in the browser, a sprite sheet for any engine.",
+  "type": "module",
+  "sideEffects": [
+    "./src/element.js",
+    "./src/index.js",
+    "./dist/*"
+  ],
+  "main": "./src/index.js",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./cast": "./src/cast/index.js",
+    "./pieces/*": "./src/pieces/*.js",
+    "./export": "./src/export/sheet.js",
+    "./element": "./src/element.js",
+    "./package.json": "./package.json"
+  },
+  "types": "./types/index.d.ts",
+  "jsdelivr": "./dist/pixelcast.min.js",
+  "unpkg": "./dist/pixelcast.min.js",
+  "files": [
+    "src",
+    "dist",
+    "types",
+    "NOTICE.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "esbuild src/index.js --bundle --format=esm --minify --outfile=dist/pixelcast.min.js",
+    "gallery": "node gallery/build.js",
+    "audit": "node tools/audit.js"
+  },
+  "keywords": [
+    "pixel-art",
+    "vfx",
+    "sprite-sheet",
+    "gamedev",
+    "animation",
+    "canvas",
+    "web-components",
+    "characters",
+    "phaser",
+    "godot"
+  ],
+  "author": "Eliot Zhang (LijieZee)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LijieZee/pixelcast.git"
+  },
+  "homepage": "https://lijiezee.github.io/pixelcast/",
+  "bugs": "https://github.com/LijieZee/pixelcast/issues",
+  "devDependencies": {
+    "esbuild": "^0.24.2"
+  }
+}

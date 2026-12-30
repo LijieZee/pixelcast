@@ -1,0 +1,10 @@
+// pixelcast: pixel-art effects with a whole cast of characters.
+export { play } from './player.js'
+export { PIECES, byId as pieces } from './pieces/index.js'
+export { CAST, PALETTES, character } from './cast/index.js'
+export { CATEGORIES, categoryOf } from './categories.js'
+export { renderFrame, toRGBA, compatible } from './stage.js'
+export { drawCharacter } from './cast/index.js'
+export { toSpriteSheet } from './export/sheet.js'
+export { SCENE_NAMES } from './scenes.js'
+import './element.js'

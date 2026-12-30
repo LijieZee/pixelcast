@@ -1,0 +1,11 @@
+name: Bug report
+description: Something renders wrong or the API misbehaves
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "Include the piece id, character and palette, or the code you ran." }
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes: { label: Browser or engine and pixelcast version }

@@ -18,6 +18,10 @@
 </p>
 
 <p align="center">
+  <b>English</b> · <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
   <a href="https://lijiezee.github.io/pixelcast/"><b>Open the gallery</b></a> ·
   <a href="#install">Install</a> ·
   <a href="#the-cast">The cast</a> ·
@@ -138,5 +142,5 @@ Characters, pieces, palettes, examples and translations are welcome. Start with 
 
 <p align="center">
   If pixelcast made your project a little more alive, <b>⭐ star the repo</b>. It helps other people find it.<br>
-  Made in Madrid by <a href="https://github.com/LijieZee">Eliot Zhang</a>.
+  Made in Madrid by <a href="https://github.com/LijieZee">LijieZee</a>.
 </p>

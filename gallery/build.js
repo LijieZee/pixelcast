@@ -52,7 +52,7 @@ function homeOg(file, W2, H2) {
   const t = createFrame(W, H), tp = painterFor(t)
   tp.text('pixelcast', W / 2, 26, hex('#f2c14e') >>> 0, { scale: 4, align: 'center', outline: hex('#140c18') >>> 0 })
   tp.text(`${PIECES.length} pixel-art animations / ${CAST.length} characters / MIT`, W / 2, top + ch + 14, hex('#efe6d6') >>> 0, { align: 'center', outline: hex('#140c18') >>> 0 })
-  tp.text('one HTML tag in the browser / a sprite sheet for any engine', W / 2, top + ch + 30, hex('#b8a8c8') >>> 0, { align: 'center' })
+  tp.text('for your game, website or videos', W / 2, top + ch + 30, hex('#b8a8c8') >>> 0, { align: 'center' })
   put(composite(t, new Uint8ClampedArray(W * H * 4), null), W, 0, 0, W, H, 0, 0)
   writeRGBA(file, img, W2, H2, 1)
 }
@@ -77,14 +77,14 @@ const foot = base => `<footer class="foot"><p>Code MIT. Built on the open core o
 const codeOf = p => `<pixel-cast piece="${p.id}"${p.cast ? ` cast="${p.cast.default}"` : ''}></pixel-cast>`
 
 // ---------- home
-let html = head({ title: 'pixelcast · pixel-art effects with a whole cast of characters', desc: `${PIECES.length} pixel-art effects and actions, performed by ${CAST.length} characters you can swap. One HTML tag, any engine.`, url: SITE + '/', image: SITE + '/og/home.png', base: './' })
+let html = head({ title: 'pixelcast · free pixel-art animations, each with its own character', desc: `${PIECES.length} free pixel-art animations for games, websites and videos, performed by ${CAST.length} characters you can swap. One HTML tag, a sprite sheet, or a GIF or video.`, url: SITE + '/', image: SITE + '/og/home.png', base: './' })
 html += topbar('./')
 html += `<main>
 <section class="hero">
   <canvas id="curtain" aria-label="The twenty characters of pixelcast standing on stage, taking turns to wave"></canvas>
   <div class="hero-copy">
     <h1>pixelcast</h1>
-    <p class="lede">Pixel-art effects where every action has its own character. Pick a piece, swap who performs it, copy one line.</p>
+    <p class="lede">Free pixel-art animations for your game, website or videos, each with its own character. Pick a piece, swap who performs it, then copy one line or download a GIF or video.</p>
     <div class="install"><code>&lt;script type="module" src="https://cdn.jsdelivr.net/npm/pixelcast"&gt;&lt;/script&gt;</code></div>
     <p class="hero-links"><a class="btn primary" href="#pieces">Browse ${PIECES.length} pieces</a><a class="btn" href="${REPO}">Star on GitHub</a></p>
     <p class="pals" aria-label="Palette of the cast">${['classic', 'dusk', 'neon'].map((p, i) => `<button type="button" data-hero-pal="${p}" aria-pressed="${!i}">${p}</button>`).join('')}</p>
@@ -146,7 +146,7 @@ ${p.cast ? `<section class="pick"><h2>Who performs it</h2><div id="cast-pick" cl
 <section class="code">
   <div class="tabs" role="tablist"><button role="tab" type="button" data-tab="html" aria-selected="true">HTML</button><button role="tab" type="button" data-tab="js" aria-selected="false">JavaScript</button><button role="tab" type="button" data-tab="agent" aria-selected="false">Prompt for your agent</button></div>
   <pre id="code-html"></pre><pre id="code-js" hidden></pre><pre id="code-agent" hidden></pre>
-  <p class="code-acts"><button type="button" id="copy-code" class="btn primary">Copy</button><button type="button" id="sheet" class="btn">Download sprite sheet</button></p>
+  <p class="code-acts"><button type="button" id="copy-code" class="btn primary">Copy</button><button type="button" id="gif" class="btn">Download GIF</button><button type="button" id="video" class="btn">Download video</button><button type="button" id="sheet" class="btn">Download sprite sheet</button></p>
 </section>
 ${variants.length ? `<section class="more"><h2>More ${cat.name.toLowerCase()}</h2><ul class="minis">${variants.map(q => `<li class="mini" data-id="${q.id}"><a href="${base}${q.id}/"><canvas aria-label="${esc(q.name)}"></canvas><span>${esc(q.name)}</span></a></li>`).join('')}</ul></section>` : ''}
 <section class="more"><h2>Related</h2><ul class="minis">${related.map(q => `<li class="mini" data-id="${q.id}"><a href="${base}${q.id}/"><canvas aria-label="${esc(q.name)}"></canvas><span>${esc(q.name)}</span></a></li>`).join('')}</ul></section>

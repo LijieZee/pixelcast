@@ -27,3 +27,4 @@ export function toSpriteSheet(piece, opts = {}) {
   }
   return out
 }
+export { toGif } from './gif.js'

@@ -21,4 +21,5 @@ export const CATEGORIES: { id: string; name: string; cast?: boolean }[]
 export function categoryOf(id: string): string
 export function compatible(piece: Piece): string[]
 export interface SpriteSheet { width: number; height: number; rgba: Uint8ClampedArray; json: unknown; png(): Promise<Blob> }
+export function toGif(piece: string | Piece, opts?: { cast?: string; palette?: Palette; fps?: number; bg?: 'scene' | 'none'; scale?: number }): Uint8Array
 export function toSpriteSheet(piece: string | Piece, opts?: { cast?: string; palette?: Palette; fps?: number; bg?: 'scene' | 'none'; columns?: number }): SpriteSheet

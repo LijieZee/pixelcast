@@ -1,7 +1,7 @@
 {
   "name": "pixelcast",
-  "version": "0.1.0",
-  "description": "Pixel-art effects with a whole cast of characters. One HTML tag in the browser, a sprite sheet for any engine.",
+  "version": "0.2.0",
+  "description": "200 free pixel-art animations for games, websites and videos, each with its own character. One HTML tag, a sprite sheet for any engine, or a GIF.",
   "type": "module",
   "sideEffects": [
     "./src/element.js",
@@ -39,6 +39,7 @@
     "pixel-art",
     "vfx",
     "sprite-sheet",
+    "gif",
     "gamedev",
     "animation",
     "canvas",

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { PIECES, CAST, CATEGORIES, categoryOf, compatible, renderFrame, toSpriteSheet, PALETTES } from '../src/index.js'
+import { PIECES, CAST, CATEGORIES, categoryOf, compatible, renderFrame, toSpriteSheet, toGif, PALETTES } from '../src/index.js'
 
 const filled = f => { let n = 0; for (const c of f.color) if (c) n++; return n }
 
@@ -37,4 +37,13 @@ test('sprite sheet export has one frame per tick', () => {
   const s = toSpriteSheet(PIECES[0], { fps: 10 })
   assert.equal(Object.keys(s.json.frames).length, Math.round(PIECES[0].duration * 10))
   assert.equal(s.rgba.length, s.width * s.height * 4)
+})
+
+test('toGif writes a looping GIF89a with one image per frame', () => {
+  const g = toGif('melee/flying-kick', { fps: 10, scale: 1 })
+  assert.equal(String.fromCharCode(...g.slice(0, 6)), 'GIF89a')
+  assert.equal(g[g.length - 1], 0x3b)
+  let frames = 0; for (let i = 0; i < g.length - 2; i++) if (g[i] === 0x21 && g[i + 1] === 0xf9 && g[i + 2] === 4) frames++
+  assert.equal(frames, 24)
+  assert.equal(toGif('magic/frost-nova', { bg: 'none', scale: 1, fps: 5 })[0], 0x47)
 })

@@ -1,5 +1,5 @@
 // Gallery runtime: live thumbnails, the curtain-call hero and the piece page controls.
-import { PIECES, pieces, CAST, character, play, renderFrame, toRGBA, compatible, drawCharacter, toSpriteSheet } from './pixelcast.min.js'
+import { PIECES, pieces, CAST, character, play, renderFrame, toRGBA, compatible, drawCharacter, toSpriteSheet, toGif } from './pixelcast.min.js'
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)]
 const nameOf = id => CAST.find(c => c.id === id)?.name ?? id
@@ -109,11 +109,38 @@ function pieceInit() {
   $$('[data-tab]').forEach(b => b.addEventListener('click', () => { $$('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === b)); $$('.code pre').forEach(pre => (pre.hidden = pre.id !== 'code-' + b.dataset.tab)) }))
   $('#copy-code').addEventListener('click', e => copy(e.currentTarget, $$('.code pre').find(p => !p.hidden).textContent))
   $('#share').addEventListener('click', e => copy(e.currentTarget, location.href))
+  const dl = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000) }
+  const fname = () => piece.id.replace('/', '-') + (st.cast ? '-' + st.cast : '')
+  const busy = (b, label) => { const was = b.textContent; b.textContent = label; b.disabled = true; return () => { b.textContent = was; b.disabled = false } }
   $('#sheet').addEventListener('click', async () => {
     const s = toSpriteSheet(piece, { cast: st.cast, palette: st.palette, bg: st.bg === 'scene' ? 'scene' : 'none' })
-    const dl = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000) }
-    const name = piece.id.replace('/', '-') + (st.cast ? '-' + st.cast : '')
-    dl(await s.png(), name + '.png'); dl(new Blob([JSON.stringify(s.json, null, 1)], { type: 'application/json' }), name + '.json')
+    dl(await s.png(), fname() + '.png'); dl(new Blob([JSON.stringify(s.json, null, 1)], { type: 'application/json' }), fname() + '.json')
+  })
+  $('#gif').addEventListener('click', e => {
+    const done = busy(e.currentTarget, 'Making GIF…')
+    setTimeout(() => { try { dl(new Blob([toGif(piece, { cast: st.cast, palette: st.palette, bg: st.bg === 'scene' ? 'scene' : 'none', scale: 3 })], { type: 'image/gif' }), fname() + '.gif') } finally { done() } }, 30)
+  })
+  // Video: the loop recorded in real time from a ×3 canvas, about 5 s long (mp4 where the browser can, webm elsewhere)
+  const vt = window.MediaRecorder && ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t))
+  if (!vt || !HTMLCanvasElement.prototype.captureStream) $('#video').hidden = true
+  $('#video').addEventListener('click', e => {
+    const [w, h] = piece.size, S = 3, loops = Math.max(1, Math.ceil(5 / piece.duration)), D = piece.duration * loops
+    const c = document.createElement('canvas'), g = c.getContext('2d'), src = document.createElement('canvas'), sg = src.getContext('2d')
+    c.width = w * S; c.height = h * S; src.width = w; src.height = h
+    const img = sg.createImageData(w, h), opts = { cast: st.cast, palette: st.palette, bg: st.bg === 'scene' ? 'scene' : 'none' }
+    const rec = new MediaRecorder(c.captureStream(30), { mimeType: vt, videoBitsPerSecond: 8e6 }), chunks = []
+    const done = busy(e.currentTarget, `Recording ${Math.round(D)} s…`)
+    rec.ondataavailable = ev => ev.data.size && chunks.push(ev.data)
+    rec.onstop = () => { dl(new Blob(chunks, { type: vt }), fname() + (vt.includes('mp4') ? '.mp4' : '.webm')); done() }
+    let t0
+    const draw = now => {
+      t0 ??= now; const t = (now - t0) / 1000
+      if (t >= D) return rec.stop()
+      toRGBA(renderFrame(piece, t % piece.duration, opts), opts.bg === 'none' ? '#211832' : null, img.data) // video has no transparency: the stage colour
+      sg.putImageData(img, 0, 0); g.imageSmoothingEnabled = false; g.drawImage(src, 0, 0, c.width, c.height)
+      requestAnimationFrame(draw)
+    }
+    rec.start(); requestAnimationFrame(draw)
   })
   addEventListener('keydown', e => { if (e.target.closest('input,select,textarea')) return; if (e.key === ' ') { e.preventDefault(); ctl.toggle(); sync() } if (e.key === 'ArrowRight' && $('[rel=next]')) location.href = $('[rel=next]').href; if (e.key === 'ArrowLeft' && $('[rel=prev]')) location.href = $('[rel=prev]').href })
   $$('.mini').forEach(m => liveThumb($('canvas', m), pieces[m.dataset.id], () => ({})))

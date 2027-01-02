@@ -7,8 +7,8 @@
 <h1 align="center">pixelcast</h1>
 
 <p align="center">
-  <b>Pixel-art effects with a whole cast of characters.</b><br>
-  One HTML tag in the browser. A sprite sheet for any engine.
+  <b>200 free pixel-art animations for your game, website or videos.</b><br>
+  Each one has its own character. One HTML tag, a sprite sheet for any engine, or a GIF or video to download.
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
 
 Most pixel-effect packs use one grey stand-in for every action, so everything looks the same. **In pixelcast every action has its own character**: a frog knight throws the flying kick, a witch casts the frost nova, a dwarf works the forge. And any of the 20 characters can step in with one attribute.
 
-Every piece has its own page in the gallery with a big stage, play / step / speed / loop, a character and palette picker, the one-line code to copy, a sprite-sheet download and related pieces. The URL keeps what you chose, so you can link to exactly what you see.
+Every piece has its own page in the gallery with a big stage, play / step / speed / loop, a character and palette picker, the one-line code to copy, GIF, video and sprite-sheet downloads, and related pieces. The URL keeps what you chose, so you can link to exactly what you see.
 
 ## Install
 
@@ -72,7 +72,15 @@ const png = await sheet.png() // Blob
 sheet.json                    // Aseprite-style frames: works in Phaser, Godot, Unity, Aseprite
 ```
 
-Every piece in the gallery also has a **Download sprite sheet** button.
+### GIF and video
+
+```js
+import { toGif } from 'pixelcast/export'
+
+const gif = toGif('particles/fireworks', { scale: 3 }) // Uint8Array, a looping GIF
+```
+
+Every piece in the gallery has **Download GIF**, **Download video** and **Download sprite sheet** buttons, so you can drop an animation straight into a reel, a slide or a stream overlay.
 
 ## What's inside
 

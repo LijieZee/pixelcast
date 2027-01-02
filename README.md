@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <b>English</b> · <a href="README.zh-CN.md">简体中文</a>
+  <b>English</b> · <a href="README.es.md">Español</a> · <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">
@@ -112,7 +112,7 @@ Pip the fox courier · Brick the golem · Sir Ribbit the frog knight · Kora the
 
 Characters are built from shaded shapes on one skeleton (two-bone limbs, light from the top-left, a per-side outline), so any action works with every character of a compatible size. Each has three palettes.
 
-**Want a new one? [Propose a character](../../issues/new?template=new-character.yml).** Contributors are credited below.
+**Want a new one? [Propose a character](../../issues/new?template=new-character.yml).**
 
 ## For AI agents
 
@@ -127,12 +127,9 @@ Every gallery page also has a **Prompt for your agent** tab with the exact snipp
 - Built on the open core of **[PixelFX](https://github.com/patch-gg/pixelfx)** by Patch and Hugo Duprez (MIT), included in `src/vendor/pixelfx` with its license. See [NOTICE.md](NOTICE.md).
 - **[Sprite Fusion pixel-art VFX](https://www.spritefusion.com/pixel-art-vfx)** by Hugo Duprez, which PixelFX builds on.
 
-## Contributing
+## Ideas and bugs
 
-Characters, pieces, palettes, examples and translations are welcome. Start with a [good first issue](../../issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or read [CONTRIBUTING.md](CONTRIBUTING.md). We reply within 48 hours.
-
-<!-- ALL-CONTRIBUTORS-LIST:START -->
-<!-- ALL-CONTRIBUTORS-LIST:END -->
+Found a bug or have an idea for a piece or a character? [Open an issue](../../issues/new/choose). The open issues are the roadmap.
 
 ## License
 

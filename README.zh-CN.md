@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <b>简体中文</b>
+  <a href="README.md">English</a> · <a href="README.es.md">Español</a> · <b>简体中文</b>
 </p>
 
 <p align="center">
@@ -129,9 +129,9 @@ pixelcast 自带 [`AGENTS.md`](AGENTS.md)、[`llms.txt`](llms.txt)，以及放�
 - 基于 **[PixelFX](https://github.com/patch-gg/pixelfx)** 的开源核心，作者 Patch 和 Hugo Duprez（MIT 协议），代码和协议一起放在 `src/vendor/pixelfx`。详见 [NOTICE.md](NOTICE.md)。
 - **[Sprite Fusion pixel-art VFX](https://www.spritefusion.com/pixel-art-vfx)**，作者 Hugo Duprez，PixelFX 在它的基础上开发。
 
-## 参与
+## 想法和问题
 
-欢迎贡献角色、动画、配色、示例和翻译。可以先看 [good first issue](../../issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) 或 [CONTRIBUTING.md](CONTRIBUTING.md)。
+发现 bug，或者想要新的动画、新的角色？欢迎[提交 issue](../../issues/new/choose)。开放中的 issue 就是我们的路线图。
 
 ## 协议
 
